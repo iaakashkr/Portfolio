@@ -1,0 +1,5 @@
+v2_backup/
+.git/
+.DS_Store
+*.tmp
+*.log

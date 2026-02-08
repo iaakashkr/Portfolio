@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Akash Kumar - Data Scientist specializing in Generative AI, NLP, and Big Data analytics.">
+
+    <!-- OpenGraph Social Metadata -->
+    <meta property="og:title" content="Akash Kumar | Data Scientist & AI Engineer">
+    <meta property="og:description"
+        content="Building intelligent systems that transform data into impact. Specialized in GenAI, NLP, and Big Data.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/iaakashkr">
+
+    <!-- Favicon (Emoji) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛰️</text></svg>">
+
+    <title>Akash Kumar | Data Scientist & AI Engineer</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Three.js Import Map for ES6 Modules -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- 3D Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+    <div id="noise-overlay"></div>
+
+    <!-- Terminal Preloader -->
+    <div id="preloader">
+        <div class="terminal-container">
+            <div id="terminal-output"></div>
+            <div class="loader-bar-wrap">
+                <div id="loader-bar"></div>
+            </div>
+            <div id="loader-percent">0%</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">AK</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Tactical HUD -->
+    <div class="hud hud-tl">
+        <div class="hud-item">SYS_STATUS: <span class="neon-text">NOMINAL</span></div>
+        <div class="hud-item">LOC: 12.9716, 77.5946 [BLR]</div>
+    </div>
+    <div class="hud hud-tr">
+        <div class="hud-item" id="hud-time">00:00:00</div>
+    </div>
+    <div class="hud hud-bl">
+        <div class="hud-item">AK_OS_v4.2.0</div>
+    </div>
+    <div class="hud hud-br">
+        <div class="hud-item">SCROLL_DEPTH: <span id="hud-scroll">0%</span></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <span class="hero-badge">DATA SCIENTIST & AI ENGINEER</span>
+            <h1 class="hero-title" data-matrix>
+                Building <em>intelligent systems</em><br>
+                that transform data into impact.
+            </h1>
+            <p class="hero-description">
+                I specialize in Generative AI, NLP, and Big Data analytics.
+                From <code>GPT-4</code> assistants querying 700M+ records to automated pipelines
+                with 90%+ accuracy — I build AI that delivers real business value.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">700M+</span>
+                    <span class="stat-label">Records Queried</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">90%+</span>
+                    <span class="stat-label">Model Accuracy</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">80%</span>
+                    <span class="stat-label">Effort Reduced</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#experience" class="btn btn-secondary">View Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-content">
+            <h2 class="section-title" data-matrix>About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        Data Scientist specializing in <strong>Generative AI, NLP, and Big Data</strong>.
+                        I build "Agentic" systems that don't just chat—they orchestrate complex
+                        business logic at scale.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        From querying <strong>700M+ records</strong> at Citigroup to reducing scoping
+                        latency by <strong>80%</strong> at Lilt, I focus on the intersection of
+                        high-performance engineering and human-centric AI design.
+                    </p>
+                    <div class="skill-tags" style="margin-top: 30px;">
+                        <span class="skill-tag">GPT-4o / Gemini</span>
+                        <span class="skill-tag">Temporal / MLOps</span>
+                        <span class="skill-tag">Hadoop / Spark</span>
+                        <span class="skill-tag">FastAPI / Docker</span>
+                    </div>
+                    <p>
+                        I believe in shipping fast, iterating constantly, and always keeping the end user in mind.
+                    </p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Core</h4>
+                        <div class="skill-tags">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>GPT-4</span>
+                            <span>Gemini</span>
+                            <span>NLP</span>
+                            <span>ML</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Big Data</h4>
+                        <div class="skill-tags">
+                            <span>Hadoop</span>
+                            <span>Spark</span>
+                            <span>Impala</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>MLOps</h4>
+                        <div class="skill-tags">
+                            <span>FastAPI</span>
+                            <span>Docker</span>
+                            <span>CI/CD</span>
+                            <span>GCP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section section-dark" id="experience">
+        <div class="section-content">
+            <h2 class="section-title" data-matrix>Experience</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Agentic Analyst</h3>
+                        <p class="timeline-org">Lilt | Oct 2025 – Present</p>
+                        <ul>
+                            <li>Engineered <strong>GPT-4o intelligence layer</strong> for metadata extraction, cutting
+                                manual effort by <strong>80%</strong>.</li>
+                            <li>Built "Zero-Touch" <strong>Temporal pipelines</strong> reducing process latency by
+                                <strong>60%</strong>.
+                            </li>
+                            <li>Developed LLM Quality Agents with <strong>90%+ alignment</strong> to human experts.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Data Scientist</h3>
+                        <p class="timeline-org">Leobrix (Sept 2024 – Sept 2025)</p>
+                        <ul>
+                            <li><strong>Citigroup (Savant):</strong> Text-to-SQL for <strong>700M+ records</strong>;
+                                integrated GPT-4 & Gemini while cutting hallucinations by 40%.</li>
+                            <li><strong>Citigroup (Agent Assist):</strong> Automated QA for <strong>5M+ weekly
+                                    transcripts</strong>; ensured <strong>Fair Lending & AI Guardrails</strong>
+                                compliance.</li>
+                            <li><strong>CAGL:</strong> Built GenAI bot using <strong>Postgres + pgvector</strong> for
+                                semantic search and automated reporting.</li>
+                            <li><strong>Stack:</strong> Python, Spark, Impala, DTO pipelines, Docker, bitbucket CI/CD.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Graphic Designer</h3>
+                        <p class="timeline-org">INPAC TIMES | Jan 2024 – Mar 2024</p>
+                        <ul>
+                            <li>Designed 15+ graphical templates, boosting user engagement by <strong>78%</strong>.</li>
+                            <li>Applied <strong>User-Centric Design</strong> principles with Adobe Illustrator & Canva.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="section-content">
+            <h2 class="section-title" data-matrix>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-tile">
+                    <div class="project-icon">✈️</div>
+                    <h3>Bird Strike Analysis</h3>
+                    <p>Analyzed 59K+ aviation incidents. Built Tableau dashboards for safety teams.</p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>Tableau</span>
+                        <span>Data Analysis</span>
+                    </div>
+                </div>
+                <div class="project-tile">
+                    <div class="project-icon">❤️</div>
+                    <h3>Heart Disease Prediction</h3>
+                    <p>ML model predicting cardiovascular risk with 85% accuracy.</p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>Scikit-learn</span>
+                        <span>ML</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Field Intelligence (Education & Certs) -->
+    <section class="section section-dark" id="education">
+        <div class="section-content">
+            <h2 class="section-title" data-matrix>Field Intelligence</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p class="timeline-org" style="color: var(--neon-cyan);">ACADEMIC</p>
+                    <h3 style="margin: 10px 0;">Bachelors of Computer Application</h3>
+                    <p>AMC College, Bangalore University | CGPA: 7.6</p>
+                </div>
+                <div class="about-text">
+                    <p class="timeline-org" style="color: var(--neon-pink);">VALIDATION</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 10px;">
+                        <li style="margin-bottom: 8px;">◈ <strong>Microsoft:</strong> Discover Data Analysis</li>
+                        <li style="margin-bottom: 8px;">◈ <strong>Google:</strong> Analytics Indv. Qualification</li>
+                        <li style="margin-bottom: 8px;">◈ <strong>HackerRank:</strong> Python & SQL (Gold)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="section-content contact-content">
+            <h2 class="section-title" data-matrix>Comm Link</h2>
+            <p class="contact-description">
+                Looking for a Data Scientist who can ship AI products? Let's talk.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:akashdhanbad16@gmail.com" class="contact-link">
+                    ✉️ akashdhanbad16@gmail.com
+                </a>
+            </div>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/iaakashkr/" class="social-link" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/iaakashkr" class="social-link" target="_blank"
+                    rel="noopener noreferrer">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">© 2025 Akash Kumar. Built with passion.</footer>
+
+    <!-- ES6 Module Script -->
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
