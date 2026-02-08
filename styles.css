@@ -1082,10 +1082,20 @@ body {
 
     .timeline-content {
         padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+        /* PREVENT PADDING FROM PUSHING WIDTH */
     }
 
     .projects-grid {
         grid-template-columns: 1fr;
+    }
+
+    .project-card,
+    .project-tile {
+        padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .contact-links {
@@ -1094,6 +1104,8 @@ body {
 
     .contact-link {
         font-size: 14px;
-        padding: 12px 20px;
+        padding: 12px 15px;
+        width: 100%;
+        box-sizing: border-box;
     }
 }

@@ -289,7 +289,7 @@ function animate() {
         if (isMobile) {
             model.position.x = 0; // CENTER ON MOBILE
             model.position.y = -2 - (scrollProgress * 6);
-            model.scale.set(0.008, 0.008, 0.012); // SLIGHTLY SQUASHED FOR DYNAMIC EFFECT
+            model.scale.set(0.008, 0.008, 0.008); // UNIFORM SCALE - NO SQUASHING
         } else {
             model.position.x = 4;
             model.position.y = -3 - (scrollProgress * 10);
