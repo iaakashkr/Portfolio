@@ -1045,12 +1045,18 @@ body {
     }
 
     .section-title {
-        font-size: 32px;
+        font-size: 30px;
+        /* SHRUNK SLIGHTLY MORE */
         margin-bottom: 30px;
+        width: 100%;
+        overflow-wrap: break-word;
     }
 
     [data-matrix].shuffling {
-        font-size: 28px;
+        font-size: 26px;
+        /* SHRUNK SLIGHTLY MORE */
+        letter-spacing: 0;
+        /* PREVENT WIDTH EXPLOSION */
     }
 
     .about-grid {
@@ -1063,7 +1069,15 @@ body {
     }
 
     .timeline-item {
-        padding-left: 30px;
+        display: block;
+        /* KILL THE 2-COLUMN GRID ON MOBILE */
+        padding-left: 0;
+        margin-bottom: 30px;
+    }
+
+    .timeline-date {
+        margin-bottom: 10px;
+        display: block;
     }
 
     .timeline-content {
