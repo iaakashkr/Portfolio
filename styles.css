@@ -985,36 +985,101 @@ body {
    ======================================== */
 
 @media (max-width: 768px) {
+
+    /* HIDE CLUTTERED HUD ON MOBILE */
+    .hud-tl,
+    .hud-bl,
+    .hud-br {
+        display: none;
+    }
+
+    .hud-tr {
+        top: 10px;
+        right: 10px;
+        font-size: 8px;
+    }
+
     .nav {
         padding: 12px 20px;
     }
 
     .nav-links {
         display: none;
+        /* HIDE NAV LINKS ON MOBILE TO PREVENT OVERLAP */
     }
 
     .hero {
-        padding: 100px 24px;
+        padding: 120px 20px 60px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 42px;
+        line-height: 1.1;
     }
 
     .hero-stats {
         flex-direction: column;
+        width: 100%;
+    }
+
+    .stat {
+        width: 100%;
+        padding: 15px;
     }
 
     .hero-cta {
         flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .section {
-        padding: 60px 24px;
+        padding: 60px 20px;
+    }
+
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    [data-matrix].shuffling {
+        font-size: 28px;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .about-text {
+        padding: 24px;
     }
 
     .timeline-item {
+        padding-left: 30px;
+    }
+
+    .timeline-content {
+        padding: 20px;
+    }
+
+    .projects-grid {
         grid-template-columns: 1fr;
-        gap: 8px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+    }
+
+    .contact-link {
+        font-size: 14px;
+        padding: 12px 20px;
     }
 }

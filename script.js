@@ -279,12 +279,22 @@ function animate() {
     }
 
     if (model) {
+        const isMobile = window.innerWidth <= 768;
         model.rotation.set(
             targetY * 0.1,
             model.rotation.y + 0.005,
             -targetX * 0.1
         );
-        model.position.y = -3 - (scrollProgress * 10);
+
+        if (isMobile) {
+            model.position.x = 0; // CENTER ON MOBILE
+            model.position.y = -2 - (scrollProgress * 6);
+            model.scale.set(0.008, 0.008, 0.012); // SLIGHTLY SQUASHED FOR DYNAMIC EFFECT
+        } else {
+            model.position.x = 4;
+            model.position.y = -3 - (scrollProgress * 10);
+            model.scale.set(CONFIG.modelScale, CONFIG.modelScale, CONFIG.modelScale);
+        }
     }
 
     updateHUD(scrollProgress);
