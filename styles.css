@@ -1045,18 +1045,15 @@ body {
     }
 
     .section-title {
-        font-size: 30px;
-        /* SHRUNK SLIGHTLY MORE */
-        margin-bottom: 30px;
+        font-size: 28px;
+        margin-bottom: 24px;
         width: 100%;
         overflow-wrap: break-word;
     }
 
     [data-matrix].shuffling {
-        font-size: 26px;
-        /* SHRUNK SLIGHTLY MORE */
+        font-size: 28px;
         letter-spacing: 0;
-        /* PREVENT WIDTH EXPLOSION */
     }
 
     .about-grid {
