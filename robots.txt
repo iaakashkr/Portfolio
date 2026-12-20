@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /v2_backup/
+Disallow: /v3_backup/
+
+Sitemap: https://portfolio-bsh.pages.dev/sitemap.xml
