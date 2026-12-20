@@ -4,324 +4,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akash Kumar, AI engineer</title>
     <meta name="description"
-        content="Akash Kumar - Data Scientist specializing in Generative AI, NLP, and Big Data analytics.">
-
-    <!-- OpenGraph Social Metadata -->
-    <meta property="og:title" content="Akash Kumar | Data Scientist & AI Engineer">
+        content="Akash Kumar is an AI engineer in Bengaluru. He builds retrieval, text-to-SQL and agent systems at Lilt, and previously built GenAI tools for Citigroup.">
+    <meta property="og:title" content="Akash Kumar, AI engineer">
     <meta property="og:description"
-        content="Building intelligent systems that transform data into impact. Specialized in GenAI, NLP, and Big Data.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://github.com/iaakashkr">
-
-    <!-- Favicon (Emoji) -->
+        content="Retrieval, text-to-SQL and agent systems at Lilt; GenAI tools for Citigroup before that.">
+    <meta property="og:type" content="profile">
+    <meta property="og:image" content="assets/akash.jpg">
     <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛰️</text></svg>">
-
-    <title>Akash Kumar | Data Scientist & AI Engineer</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2322201c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e28b5f' text-anchor='middle'>ak</text></svg>">
+    <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
-
-    <!-- Three.js Import Map for ES6 Modules -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-        }
-    }
-    </script>
 </head>
 
 <body>
-    <!-- 3D Canvas Background -->
-    <canvas id="bg-canvas"></canvas>
-    <div id="noise-overlay"></div>
+    <div class="layout">
+        <aside class="side">
+            <div class="side-inner">
+                <picture>
+                    <source srcset="assets/akash-144.webp" type="image/webp">
+                    <img class="photo load" style="--d:0" src="assets/akash-144.jpg" alt="Photo of Akash Kumar"
+                        width="72" height="72" fetchpriority="high">
+                </picture>
+                <h1 class="load" style="--d:1">Akash Kumar</h1>
+                <p class="role load" style="--d:2">AI engineer in Bengaluru. Retrieval, text-to-SQL and agents, from
+                    prototype to production.</p>
 
-    <!-- Terminal Preloader -->
-    <div id="preloader">
-        <div class="terminal-container">
-            <div id="terminal-output"></div>
-            <div class="loader-bar-wrap">
-                <div id="loader-bar"></div>
+                <ul class="social load" style="--d:2">
+                    <li><a href="mailto:akashdhanbad16@gmail.com" data-email>Email</a></li>
+                    <li><a href="https://github.com/iaakashkr">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/iaakashkr/">LinkedIn</a></li>
+                    <li><a href="https://huggingface.co/iaakashkr">Hugging Face</a></li>
+                    <li><a href="https://www.fiverr.com/iaakashkr">Fiverr</a></li>
+                </ul>
+
+                <div class="clock load" style="--d:3" aria-live="off">
+                    <div class="clock-row"><span class="who">Bengaluru</span><span class="time" id="t-me">--:--</span>
+                    </div>
+                    <div class="clock-row"><span class="who" id="you-label">You</span><span class="time"
+                            id="t-you">--:--</span></div>
+                    <div class="dayline" aria-hidden="true">
+                        <span class="night" style="left:0;width:25%"></span>
+                        <span class="night" style="left:91.66%;width:8.34%"></span>
+                        <i class="dot me" id="dot-me"></i>
+                        <i class="dot you" id="dot-you"></i>
+                    </div>
+                    <p class="clock-note" id="t-diff"></p>
+                </div>
+
+                <nav class="toc load" style="--d:4" aria-label="Sections">
+                    <a href="#about"><span class="bar"></span>About</a>
+                    <a href="#work"><span class="bar"></span>Work</a>
+                    <a href="#projects"><span class="bar"></span>Projects</a>
+                    <a href="#tools"><span class="bar"></span>Tools</a>
+                    <a href="#education"><span class="bar"></span>Education</a>
+                </nav>
             </div>
-            <div id="loader-percent">0%</div>
-        </div>
-    </div>
+        </aside>
 
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-logo">AK</div>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
-
-    <!-- Tactical HUD -->
-    <div class="hud hud-tl">
-        <div class="hud-item">SYS_STATUS: <span class="neon-text">NOMINAL</span></div>
-        <div class="hud-item">LOC: 12.9716, 77.5946 [BLR]</div>
-    </div>
-    <div class="hud hud-tr">
-        <div class="hud-item" id="hud-time">00:00:00</div>
-    </div>
-    <div class="hud hud-bl">
-        <div class="hud-item">AK_OS_v4.2.0</div>
-    </div>
-    <div class="hud hud-br">
-        <div class="hud-item">SCROLL_DEPTH: <span id="hud-scroll">0%</span></div>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <span class="hero-badge">DATA SCIENTIST & AI ENGINEER</span>
-            <h1 class="hero-title" data-matrix>
-                Building <em>intelligent systems</em><br>
-                that transform data into impact.
-            </h1>
-            <p class="hero-description">
-                I specialize in Generative AI, NLP, and Big Data analytics.
-                From <code>GPT-4</code> assistants querying 700M+ records to automated pipelines
-                with 90%+ accuracy — I build AI that delivers real business value.
-            </p>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-value">700M+</span>
-                    <span class="stat-label">Records Queried</span>
+        <main class="content">
+            <figure class="demo load" style="--d:2" aria-label="Animated example of a question turned into SQL">
+                <div class="demo-head">
+                    <span>ask → sql</span>
+                    <span class="demo-note">illustrative example, not client data</span>
                 </div>
-                <div class="stat">
-                    <span class="stat-value">90%+</span>
-                    <span class="stat-label">Model Accuracy</span>
+                <div class="demo-body">
+                    <p class="q"><span class="prompt">Q</span><span id="q-text"></span><span class="caret"></span></p>
+                    <pre class="sql" id="sql"></pre>
+                    <p class="check" id="check"></p>
+                    <table class="rows" id="rows"></table>
                 </div>
-                <div class="stat">
-                    <span class="stat-value">80%</span>
-                    <span class="stat-label">Effort Reduced</span>
+                <div class="demo-steps" aria-hidden="true">
+                    <span data-step="0">schema context</span>
+                    <span data-step="1">generate</span>
+                    <span data-step="2">validate</span>
+                    <span data-step="3">run</span>
                 </div>
-            </div>
-            <div class="hero-cta">
-                <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                <a href="#experience" class="btn btn-secondary">View Work</a>
-            </div>
-        </div>
-    </section>
+            </figure>
 
-    <!-- About Section -->
-    <section class="section" id="about">
-        <div class="section-content">
-            <h2 class="section-title" data-matrix>About Me</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>
-                        Data Scientist specializing in <strong>Generative AI, NLP, and Big Data</strong>.
-                        I build "Agentic" systems that don't just chat—they orchestrate complex
-                        business logic at scale.
-                    </p>
-                    <p style="margin-top: 20px;">
-                        From querying <strong>700M+ records</strong> at Citigroup to reducing scoping
-                        latency by <strong>80%</strong> at Lilt, I focus on the intersection of
-                        high-performance engineering and human-centric AI design.
-                    </p>
-                    <div class="skill-tags" style="margin-top: 30px;">
-                        <span class="skill-tag">GPT-4o / Gemini</span>
-                        <span class="skill-tag">Temporal / MLOps</span>
-                        <span class="skill-tag">Hadoop / Spark</span>
-                        <span class="skill-tag">FastAPI / Docker</span>
-                    </div>
-                    <p>
-                        I believe in shipping fast, iterating constantly, and always keeping the end user in mind.
-                    </p>
-                </div>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4>Core</h4>
-                        <div class="skill-tags">
-                            <span>Python</span>
-                            <span>SQL</span>
-                            <span>Generative AI (GPT-4, Gemini, Mistral)</span>
-                            <span>NLP</span>
-                            <span>Data Pipelines</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Cloud & MLOps</h4>
-                        <div class="skill-tags">
-                            <span>GCP (Vertex AI)</span>
-                            <span>Docker</span>
-                            <span>Temporal</span>
-                            <span>FastAPI</span>
-                            <span>CI/CD</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Big Data</h4>
-                        <div class="skill-tags">
-                            <span>Hadoop</span>
-                            <span>Spark</span>
-                            <span>Impala</span>
-                            <span>Data Lakes</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Viz & Tools</h4>
-                        <div class="skill-tags">
-                            <span>Tableau</span>
-                            <span>Power BI</span>
-                            <span>Matplotlib</span>
-                            <span>Streamlit</span>
-                            <span>OpenCV</span>
-                            <span>Bitbucket</span>
-                            <span>Jira</span>
-                            <span>JFrog</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            <section id="about" class="reveal">
+                <h2>About</h2>
+                <p>
+                    At <a href="https://lilt.com">Lilt</a> I build the agents behind Zero Touch, a system that scopes,
+                    assigns and monitors translation projects with as little manual work as possible. It runs on
+                    Kubernetes and uses GPT-4o and Gemini.
+                </p>
+                <p>
+                    Before that I spent a year at Leobrix building GenAI tools for Citigroup and CAGL. The main one was
+                    Savant, an assistant that lets analysts ask questions of 700M+ records in plain English instead of
+                    writing SQL. The animation above is a small version of that idea.
+                </p>
+                <p>
+                    Most of my work is retrieval, text-to-SQL, agents, and the evaluation that decides whether any of
+                    it is ready to ship. I also take on a small amount of freelance work. If you need a document
+                    chatbot, an "ask your data" tool or an LLM pipeline built or fixed,
+                    <a href="mailto:akashdhanbad16@gmail.com" data-email>email me</a>.
+                </p>
+            </section>
 
-    <!-- Experience Section -->
-    <section class="section section-dark" id="experience">
-        <div class="section-content">
-            <h2 class="section-title" data-matrix>Experience</h2>
+            <section id="work" class="reveal">
+                <h2>Work</h2>
 
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Agentic Analyst</h3>
-                        <p class="timeline-org">Lilt | Oct 2025 – Present</p>
+                <article class="item">
+                    <div class="item-date">Oct 2025 – now</div>
+                    <div class="item-main">
+                        <h3>Agentic Analyst · <a href="https://lilt.com">Lilt</a></h3>
+                        <p>
+                            Zero Touch reads incoming translation jobs, works out their scope, and routes them without a
+                            project manager doing each step by hand. I built the GPT-4o layer that pulls metadata out of
+                            10+ file formats (about 80% less manual scoping), a 15-step Temporal pipeline that cut
+                            end-to-end latency by 60%, and an LLM agent that grades output quality and agrees with
+                            expert reviewers more than 90% of the time.
+                        </p>
+                        <p>
+                            I also work on the parts around the models: a rule engine rolled out behind shadow tests and
+                            feature flags, OAuth and role-based access for a multi-tenant setup, and GitOps releases
+                            through ArgoCD, Helm and GitHub Actions, watched in Datadog.
+                        </p>
+                        <p class="stack">GPT-4o · Gemini · Temporal · MCP · FastAPI · Kubernetes · ArgoCD</p>
+                    </div>
+                </article>
+
+                <article class="item">
+                    <div class="item-date">Sep 2024 – Sep 2025</div>
+                    <div class="item-main">
+                        <h3>Data Scientist · Leobrix</h3>
+                        <p>Client work, mostly for Citigroup.</p>
                         <ul>
-                            <li>Engineered <strong>GPT-4o intelligence layer</strong> for metadata extraction, cutting
-                                manual effort by <strong>80%</strong>.</li>
-                            <li>Built "Zero-Touch" <strong>Temporal pipelines</strong> reducing process latency by
-                                <strong>60%</strong>.
+                            <li>
+                                <b>Savant, Citigroup.</b> A text-to-SQL assistant over 700M+ records using GPT-4,
+                                Gemini and Mistral. Logging the failed queries, adding schema context to the prompt and
+                                validating SQL before execution cut hallucinations by 40%. Analysts wrote 70% less SQL by
+                                hand, saving them 20+ hours a week.
                             </li>
-                            <li>Developed LLM Quality Agents with <strong>90%+ alignment</strong> to human experts.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Data Scientist</h3>
-                        <p class="timeline-org">Leobrix (Sept 2024 – Sept 2025)</p>
-                        <ul>
-                            <li><strong>Citigroup (Savant):</strong> Text-to-SQL for <strong>700M+ records</strong>;
-                                integrated GPT-4 & Gemini while cutting hallucinations by 40%.</li>
-                            <li><strong>Citigroup (Agent Assist):</strong> Automated QA for <strong>5M+ weekly
-                                    transcripts</strong>; ensured <strong>Fair Lending & AI Guardrails</strong>
-                                compliance.</li>
-                            <li><strong>CAGL:</strong> Built GenAI bot using <strong>Postgres + pgvector</strong> for
-                                semantic search and automated reporting.</li>
-                            <li><strong>Stack:</strong> Python, Spark, Impala, DTO pipelines, Docker, bitbucket CI/CD.
+                            <li>
+                                <b>Agent Assist, Citigroup.</b> Intent detection on 5M+ call transcripts a week at over
+                                90% accuracy, feeding automated post-call workflows. Manual QA dropped by 60%, about 200
+                                hours a month. Built to Fair Lending and AI guardrail requirements.
+                            </li>
+                            <li>
+                                <b>Reporting chatbot, CAGL.</b> A microfinance lender's chatbot that turns questions
+                                into SQL, with PostgreSQL and pgvector for retrieval, and builds recurring reports
+                                automatically.
                             </li>
                         </ul>
+                        <p class="stack">Python · GPT-4 · Gemini · Mistral · Impala · PostgreSQL · pgvector</p>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Graphic Designer</h3>
-                        <p class="timeline-org">INPAC TIMES | Jan 2024 – Mar 2024</p>
-                        <ul>
-                            <li>Designed 15+ graphical templates, boosting user engagement by <strong>78%</strong>.</li>
-                            <li>Applied <strong>User-Centric Design</strong> principles with Adobe Illustrator & Canva.
-                            </li>
-                        </ul>
+                </article>
+
+                <article class="item">
+                    <div class="item-date">Jan – Mar 2024</div>
+                    <div class="item-main">
+                        <h3>Graphic Designer · INPAC Times</h3>
+                        <p>Website templates and branding graphics, before I moved into data work.</p>
                     </div>
-                </div>
-            </div>
+                </article>
+            </section>
+
+            <section id="projects" class="reveal">
+                <h2>Projects</h2>
+                <ul class="projects">
+                    <li>
+                        <a class="proj" href="https://github.com/iaakashkr/medical-chatbot-rag">
+                            <span class="proj-title">Medical FAQ chatbot <span class="arrow">→</span></span>
+                            <span class="proj-desc">Retrieval-augmented answers to medical questions. FAISS embeddings
+                                plus BM25 keyword search so exact phrases are not lost, Gemini for generation, and the
+                                sources it used returned with every answer.</span>
+                            <span class="stack">Gemini · FAISS · BM25 · FastAPI · Docker</span>
+                        </a>
+                        <a class="demo-link" href="https://huggingface.co/spaces/iaakashkr/Medical_BOT">Try the live
+                            demo</a>
+                    </li>
+                    <li>
+                        <a class="proj" href="https://github.com/iaakashkr/CRS_GENAI">
+                            <span class="proj-title">CRS GenAI <span class="arrow">→</span></span>
+                            <span class="proj-desc">A text-to-SQL engine for microfinance data. Table and column
+                                descriptions, join rules and few-shot examples live in plain CSV files, so the schema
+                                knowledge can change without touching code.</span>
+                            <span class="stack">LLMs · PostgreSQL · pgvector · Flask</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="proj" href="https://github.com/iaakashkr/attested-inference-receipts">
+                            <span class="proj-title">Attested inference receipts <span class="arrow">→</span></span>
+                            <span class="proj-desc">Every model prediction comes back with a receipt signed by the
+                                laptop's TPM chip, so an auditor can check which model made a decision. The demo catches
+                                an edited decision, a swapped model and a forged key, each for a different
+                                reason.</span>
+                            <span class="stack">Python · TPM 2.0 · cryptography</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="proj" href="https://github.com/iaakashkr/tee-attestation-101">
+                            <span class="proj-title">TEE attestation 101 <span class="arrow">→</span></span>
+                            <span class="proj-desc">Four short scripts that teach measurement, root of trust,
+                                attestation and sealed key release on real hardware.</span>
+                            <span class="stack">Python · TPM 2.0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="proj" href="https://github.com/iaakashkr/Sentiment_analysis">
+                            <span class="proj-title">Sentiment benchmark <span class="arrow">→</span></span>
+                            <span class="proj-desc">A Streamlit app that tests whether a multilingual BERT model trained
+                                on product reviews still works on gaming tweets.</span>
+                            <span class="stack">Transformers · Streamlit · scikit-learn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="proj" href="https://github.com/iaakashkr/Text-Extraction-NLP-Analysis">
+                            <span class="proj-title">Article text analysis <span class="arrow">→</span></span>
+                            <span class="proj-desc">Scrapes 147 articles and computes sentiment and readability metrics.
+                                Resumes where it stopped if a long run fails.</span>
+                            <span class="stack">Python · scraping · NLTK</span>
+                        </a>
+                    </li>
+                </ul>
+                <p class="older">
+                    Older: <a href="https://github.com/iaakashkr/Bird-Strikes-Between-2000-2011">bird strike
+                        analysis</a> (59K incidents, Tableau) and
+                    <a href="https://github.com/iaakashkr/CARDIOVASCULAR-DISEASE-PROTECTION">cardiovascular risk
+                        prediction</a> (about 85% accuracy).
+                </p>
+            </section>
+
+            <section id="tools" class="reveal">
+                <h2>Tools I use</h2>
+                <dl class="tools">
+                    <dt>Models</dt>
+                    <dd>GPT-4o, Gemini, Mistral, Claude, open-source models through Hugging Face</dd>
+                    <dt>LLM work</dt>
+                    <dd>Retrieval (FAISS, pgvector, BM25), text-to-SQL, agents and MCP tools, LangChain, Google ADK,
+                        evaluation</dd>
+                    <dt>Data</dt>
+                    <dd>Python, SQL, PostgreSQL, BigQuery, Firestore, Redis, Spark, Impala</dd>
+                    <dt>Services</dt>
+                    <dd>FastAPI, Flask, Gradio, Streamlit, Temporal, n8n</dd>
+                    <dt>Infra</dt>
+                    <dd>Google Cloud, Kubernetes, Docker, ArgoCD, Helm, GitHub Actions, Datadog</dd>
+                </dl>
+            </section>
+
+            <section id="education" class="reveal">
+                <h2>Education</h2>
+                <p>
+                    BCA, Bangalore University (AMC College), 2021–2024. First class with distinction, CGPA 7.53. My
+                    final project predicted cardiovascular disease risk.
+                </p>
+                <p class="muted">
+                    Certificates: LLM Mastery (Udemy); SQL Advanced, SQL Basic and Python Basic
+                    (<a href="https://www.hackerrank.com/certificates/195cc7b6494b">HackerRank</a>); Data Science and
+                    Analytics (HP LIFE); Discover Data Analysis (Microsoft); HIPAA for Business Associates (EasyLlama).
+                </p>
+            </section>
+
+            <footer>
+                <p>English (fluent), Hindi (native), learning German. Last updated December 2026.</p>
+            </footer>
+        </main>
+    </div>
+
+    <div class="mail-pop" id="mail-pop" role="dialog" aria-label="Email options" hidden>
+        <p class="mail-addr">akashdhanbad16@gmail.com</p>
+        <div class="mail-actions">
+            <button type="button" id="mail-copy">Copy</button>
+            <a id="mail-gmail" target="_blank" rel="noopener"
+                href="https://mail.google.com/mail/?view=cm&amp;to=akashdhanbad16@gmail.com&amp;su=Hello%20Akash">Gmail</a>
+            <a href="mailto:akashdhanbad16@gmail.com">Mail app</a>
         </div>
-    </section>
+    </div>
 
-    <!-- Projects Section -->
-    <section class="section" id="projects">
-        <div class="section-content">
-            <h2 class="section-title" data-matrix>Projects</h2>
-            <div class="projects-grid">
-                <div class="project-tile">
-                    <div class="project-icon">✈️</div>
-                    <h3>Bird Strike Analysis</h3>
-                    <p>Analyzed 59K+ aviation incidents. Built Tableau dashboards for safety teams.</p>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>Tableau</span>
-                        <span>Data Analysis</span>
-                    </div>
-                </div>
-                <div class="project-tile">
-                    <div class="project-icon">❤️</div>
-                    <h3>Heart Disease Prediction</h3>
-                    <p>ML model predicting cardiovascular risk with 85% accuracy.</p>
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>Scikit-learn</span>
-                        <span>ML</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Field Intelligence (Education & Certs) -->
-    <section class="section section-dark" id="education">
-        <div class="section-content">
-            <h2 class="section-title" data-matrix>Field Intelligence</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p class="timeline-org" style="color: var(--neon-cyan);">ACADEMIC</p>
-                    <h3 style="margin: 10px 0;">Bachelors of Computer Application</h3>
-                    <p>AMC College, Bangalore University | CGPA: 7.6</p>
-                </div>
-                <div class="about-text">
-                    <p class="timeline-org" style="color: var(--neon-pink);">VALIDATION</p>
-                    <ul style="list-style: none; padding: 0; margin-top: 10px;">
-                        <li style="margin-bottom: 8px;">◈ <strong>Microsoft:</strong> Discover Data Analysis</li>
-                        <li style="margin-bottom: 8px;">◈ <strong>Google:</strong> Analytics Indv. Qualification</li>
-                        <li style="margin-bottom: 8px;">◈ <strong>HackerRank:</strong> Python & SQL (Gold)</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-        <div class="section-content contact-content">
-            <h2 class="section-title" data-matrix>Comm Link</h2>
-            <p class="contact-description">
-                Looking for a Data Scientist who can ship AI products? Let's talk.
-            </p>
-            <div class="contact-links">
-                <a href="mailto:akashdhanbad16@gmail.com" class="contact-link">
-                    ✉️ akashdhanbad16@gmail.com
-                </a>
-            </div>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/iaakashkr/" class="social-link" target="_blank"
-                    rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/iaakashkr" class="social-link" target="_blank"
-                    rel="noopener noreferrer">GitHub</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">© 2025 Akash Kumar. Built with passion.</footer>
-
-    <!-- ES6 Module Script -->
-    <script type="module" src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>

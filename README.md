@@ -1,45 +1,38 @@
-# Personal Portfolio — 3D Interactive Site
+# Portfolio: Akash Kumar, AI Engineer
 
-My portfolio site: a single-page, scroll-driven experience with a real-time 3D scene rendered in the browser via Three.js.
+Personal site for freelance clients and employers: production case studies, open-source projects, services and contact.
 
-**Live:** _add your deployed URL here_
+**Live:** https://165ccfa5.portfolio-bsh.pages.dev/
 
-## What makes it interesting
+## Approach
 
-Rather than a static template, the page is built around a **WebGL scene that responds to scroll position**. As you move through the sections, the 3D model animates and the camera shifts — the scroll bar effectively becomes a timeline.
+Text-first, like most working engineers' sites, with a few deliberate details:
 
-Section headings use a **matrix-style character-scramble effect** (`data-matrix`), where text resolves from randomised glyphs into readable copy as it enters the viewport.
+- **Ask → SQL demo** at the top: a question types itself, SQL appears line by line, gets validated, and returns rows. It mirrors the text-to-SQL work I did for Citigroup and CAGL (illustrative schema and numbers, not client data). Pauses on hover.
+- **Sticky side column** with a section indicator that grows as you scroll.
+- **Your time vs. mine:** shows my time in Bengaluru and the visitor's own local time (read from their browser, no permission needed), with a small 24-hour line and "I'm 4h 30m ahead of you". Works for every time zone, including half-hour offsets and daylight saving.
+- **Email menu:** clicking Email offers Copy / Gmail / Mail app, so it works even when no mail app is set up.
+- Small motion only: staggered load, section fade-in, underline and arrow on hover.
+- No gradients, glows, cards, stat counters or emoji.
 
 ## Sections
 
 | Section | Content |
 |---|---|
-| **Hero** | Animated title over the live 3D scene |
-| **About Me** | Background and focus areas |
-| **Experience** | Professional history |
-| **Projects** | Selected work |
-| **Field Intelligence** | Education and certifications |
-| **Comm Link** | Contact |
+| **Intro** | Who I am, what I work on, freelance note, links |
+| **Work** | Lilt (Zero Touch), Leobrix (Citigroup Savant, Agent Assist, CAGL), INPAC Times |
+| **Projects** | Medical RAG chatbot (live demo), CRS GenAI, attested inference receipts, TEE attestation 101, sentiment benchmark, article text analysis |
+| **Tools I use** | Models, LLM work, data, services, infra |
+| **Education** | BCA and certificates |
 
 ## Technical details
 
-**3D rendering** — Three.js loaded as an ES module, with:
-
-- `GLTFLoader` — loads the animated `.glb` model
-- `DRACOLoader` — mesh decompression, keeping the asset small enough to load fast
-- `RoomEnvironment` — image-based lighting for realistic reflections without shipping HDR files
-
-**Animation** — `requestAnimationFrame` render loop driven by normalised scroll progress, so motion stays smooth and frame-rate independent.
-
-**No build step.** Plain HTML, CSS, and ES modules — nothing to compile, deploys as static files anywhere.
-
-## Tech Stack
-
-`Three.js` · `WebGL` · `JavaScript (ES modules)` · `HTML5` · `CSS3`
+- **No build step.** One HTML file, one CSS file, one small script (no libraries).
+- Newsreader (serif) + IBM Plex Sans/Mono; warm paper palette with light and dark themes via `prefers-color-scheme`.
+- Respects `prefers-reduced-motion` (the demo shows a static example).
+- Responsive down to small phones.
 
 ## Running it locally
-
-ES modules require a server — opening `index.html` directly via `file://` will fail on CORS.
 
 ```bash
 python -m http.server 8000
@@ -50,19 +43,17 @@ Then visit `http://localhost:8000`.
 ## Structure
 
 ```
-├── index.html          # Page structure and sections
-├── script.js           # Three.js scene, scroll animation, matrix text effect
-├── styles.css          # Layout and styling
-└── assets/
-    ├── *.glb           # 3D model (Draco-compressed)
-    └── libs/           # Three.js modules, loaders, Draco decoder
+├── index.html        # Page content
+├── styles.css        # Typography, layout, motion
+├── script.js         # Clocks, email menu, section indicator, fade-in, ask → SQL demo
+├── assets/
+│   └── akash.jpg     # Profile photo
+├── v3_backup/        # Previous Three.js version
+└── v2_backup/        # Older version
 ```
 
-## Notes
-
-- The current `.glb` is the Three.js `LittlestTokyo` sample model — a placeholder for a custom asset
-- Best experienced on desktop; the 3D scene is GPU-dependent and heavier on low-end mobile devices
+The previous 3D version (Three.js + `LittlestTokyo.glb`) is kept in `v3_backup/` and in git history.
 
 ---
 
-*Built by [Akash Kumar](https://github.com/iaakashkr) — Data Scientist, Bengaluru*
+*Built by [Akash Kumar](https://github.com/iaakashkr), AI Engineer, Bengaluru*

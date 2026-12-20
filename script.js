@@ -1,312 +1,263 @@
-// ========================================
-// AKASH KUMAR PORTFOLIO - GALAXY + TOKYO
-// High-Impact Smooth Scroll & Intensive Particles
-// ========================================
+(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    // My time vs. the visitor's time
+    const MY_TZ = "Asia/Kolkata";
+    const tMe = document.getElementById("t-me");
+    const tYou = document.getElementById("t-you");
+    const youLabel = document.getElementById("you-label");
+    const tDiff = document.getElementById("t-diff");
+    const dotMe = document.getElementById("dot-me");
+    const dotYou = document.getElementById("dot-you");
+    const yourTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
-// Matrix Effect Config
-const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()';
-const matrixElements = [];
+    const fmt = (tz) => new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit", timeZone: tz });
+    const fmtMe = fmt(MY_TZ);
+    const fmtYou = fmt(yourTz);
+    const hourIn = (tz, d) => {
+        const p = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz }).formatToParts(d);
+        return Number(p.find((x) => x.type === "hour").value) + Number(p.find((x) => x.type === "minute").value) / 60;
+    };
+    const offsetMin = (tz, d) => {
+        const local = new Date(d.toLocaleString("en-US", { timeZone: tz }));
+        const utc = new Date(d.toLocaleString("en-US", { timeZone: "UTC" }));
+        return Math.round((local - utc) / 60000);
+    };
+    const city = (tz) => (tz.split("/").pop() || tz).replace(/_/g, " ");
 
-let scene, camera, renderer;
-let mixer, particles, model;
-let mouseX = 0, mouseY = 0;
-let targetX = 0, targetY = 0;
-const clock = new THREE.Clock();
+    const tick = () => {
+        const now = new Date();
+        tMe.textContent = fmtMe.format(now);
+        tYou.textContent = fmtYou.format(now);
+        dotMe.style.left = (hourIn(MY_TZ, now) / 24) * 100 + "%";
+        dotYou.style.left = (hourIn(yourTz, now) / 24) * 100 + "%";
 
-const CONFIG = {
-    modelUrl: './assets/LittlestTokyo.glb', // NOW LOCAL
-    modelScale: 0.015,
-    particleCount: 35000, // REDUCED FROM 60,000 FOR PERFORMANCE
-    spread: 120,
-    colors: [
-        0xa855f7, // Purple
-        0xec4899, // Pink
-        0x22d3ee, // Cyan
-        0x3b82f6, // Blue
-        0xffffff  // WhiteStar
-    ]
-};
+        const diff = offsetMin(MY_TZ, now) - offsetMin(yourTz, now);
+        const same = diff === 0;
+        youLabel.parentElement.hidden = same;
+        dotYou.hidden = same;
+        if (same) {
+            tDiff.textContent = "Same time zone as you.";
+            return;
+        }
+        youLabel.textContent = "You · " + city(yourTz);
+        const h = Math.floor(Math.abs(diff) / 60);
+        const m = Math.abs(diff) % 60;
+        const gap = (h ? h + "h" : "") + (h && m ? " " : "") + (m ? m + "m" : "");
+        const meHour = hourIn(MY_TZ, now);
+        const awake = meHour >= 8 && meHour < 23;
+        tDiff.textContent = `I'm ${gap} ${diff > 0 ? "ahead of" : "behind"} you. ` + (awake ? "Probably awake." : "Probably asleep, I'll reply in the morning.");
+    };
+    tick();
+    setInterval(tick, 30000);
 
-function addTerminalLine(text, type = '') {
-    const output = document.getElementById('terminal-output');
-    if (!output) return;
-    const line = document.createElement('div');
-    line.className = `terminal-line ${type}`;
-    line.textContent = `> ${text}`;
-    output.appendChild(line);
-}
+    // Email: a small menu instead of relying on a mail app being set up
+    const pop = document.getElementById("mail-pop");
+    const copyBtn = document.getElementById("mail-copy");
+    const address = pop.querySelector(".mail-addr").textContent.trim();
+    const closePop = () => (pop.hidden = true);
+    document.querySelectorAll("a[data-email]").forEach((a) =>
+        a.addEventListener("click", (e) => {
+            e.preventDefault();
+            const r = a.getBoundingClientRect();
+            pop.hidden = false;
+            const vw = document.documentElement.clientWidth;
+            const vh = window.innerHeight;
+            pop.style.left = Math.max(12, Math.min(r.left, vw - pop.offsetWidth - 12)) + "px";
+            const below = r.bottom + 8;
+            pop.style.top = (below + pop.offsetHeight > vh - 12 ? r.top - pop.offsetHeight - 8 : below) + "px";
+            copyBtn.focus({ preventScroll: true });
+        })
+    );
+    copyBtn.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(address);
+            copyBtn.textContent = "Copied";
+        } catch {
+            const range = document.createRange();
+            range.selectNodeContents(pop.querySelector(".mail-addr"));
+            getSelection().removeAllRanges();
+            getSelection().addRange(range);
+            copyBtn.textContent = "Selected";
+        }
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1600);
+    });
+    document.addEventListener("click", (e) => {
+        if (!pop.hidden && !pop.contains(e.target) && !e.target.closest("a[data-email]")) closePop();
+    });
+    document.addEventListener("keydown", (e) => e.key === "Escape" && closePop());
+    window.addEventListener("scroll", closePop, { passive: true });
 
-function init() {
-    const canvas = document.getElementById('bg-canvas');
-    if (!canvas) return;
+    // Highlight the section in view in the side nav
+    const links = [...document.querySelectorAll(".toc a")];
+    links.forEach((a) =>
+        a.addEventListener("click", () => {
+            links.forEach((l) => l.classList.toggle("active", l === a));
+            const h = document.querySelector(a.hash + " h2");
+            if (h) {
+                h.classList.remove("flash");
+                void h.offsetWidth;
+                h.classList.add("flash");
+            }
+        })
+    );
+    const spy = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                links.forEach((a) => a.classList.toggle("active", a.hash === "#" + e.target.id));
+            });
+        },
+        { rootMargin: "-35% 0px -60% 0px" }
+    );
+    links.forEach((a) => {
+        const s = document.querySelector(a.hash);
+        if (s) spy.observe(s);
+    });
 
-    // Start Boot Sequence
-    const bootSequence = [
-        { t: 'SYSTEM_BOOT_INITIATED...', type: 'info' },
-        { t: 'CHECKING_KERNEL_INTEGRITY... [OK]', type: 'success' },
-        { t: 'ALLOCATING_VRAM_FOR_GALAXY_ENGINE...', type: '' },
-        { t: 'CONNECTING_TO_TOKYO_DAEMON...', type: 'info' }
+    // Fade sections in once
+    const reveal = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add("in");
+                    reveal.unobserve(e.target);
+                }
+            });
+        },
+        { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+
+    // Question -> SQL demo (made-up schema and numbers)
+    const examples = [
+        {
+            q: "Which branches had the most overdue loans last month?",
+            sql: [
+                "SELECT b.branch_name, COUNT(*) AS overdue_loans",
+                "FROM loans l",
+                "JOIN branches b ON b.id = l.branch_id",
+                "WHERE l.status = 'overdue'",
+                "  AND l.due_date >= date_trunc('month', now()) - interval '1 month'",
+                "  AND l.due_date <  date_trunc('month', now())",
+                "GROUP BY b.branch_name",
+                "ORDER BY overdue_loans DESC",
+                "LIMIT 3;",
+            ],
+            head: ["branch_name", "overdue_loans"],
+            rows: [["Hubballi", "142"], ["Mysuru", "118"], ["Belagavi", "97"]],
+        },
+        {
+            q: "What is the average loan size by region this quarter?",
+            sql: [
+                "SELECT r.region, ROUND(AVG(l.amount), 0) AS avg_loan",
+                "FROM loans l",
+                "JOIN branches b ON b.id = l.branch_id",
+                "JOIN regions r ON r.id = b.region_id",
+                "WHERE l.disbursed_on >= date_trunc('quarter', now())",
+                "GROUP BY r.region",
+                "ORDER BY avg_loan DESC;",
+            ],
+            head: ["region", "avg_loan"],
+            rows: [["North", "48,200"], ["South", "45,900"], ["West", "41,300"]],
+        },
+        {
+            q: "How many new customers joined in March?",
+            sql: [
+                "SELECT COUNT(*) AS new_customers",
+                "FROM customers",
+                "WHERE created_at >= '2026-03-01'",
+                "  AND created_at <  '2026-04-01';",
+            ],
+            head: ["new_customers"],
+            rows: [["3,814"]],
+        },
     ];
 
-    bootSequence.forEach((line, i) => {
-        setTimeout(() => addTerminalLine(line.t, line.type), i * 150);
-    });
+    const qEl = document.getElementById("q-text");
+    const sqlEl = document.getElementById("sql");
+    const checkEl = document.getElementById("check");
+    const rowsEl = document.getElementById("rows");
+    const steps = [...document.querySelectorAll(".demo-steps span")];
+    const demo = document.querySelector(".demo");
+    if (!qEl) return;
 
-    // Renderer
-    renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        antialias: false, // PERFORMANCE BOOST
-        alpha: true,
-        powerPreference: 'high-performance'
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5)); // RESOLUTION CAP
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
+    const KEYWORDS = /\b(SELECT|FROM|JOIN|ON|WHERE|AND|GROUP BY|ORDER BY|LIMIT|AS|DESC|COUNT|AVG|ROUND|interval|date_trunc|now)\b/g;
+    const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const highlight = (line) =>
+        escape(line)
+            .replace(/('[^']*')/g, '<span class="s">$1</span>')
+            .replace(KEYWORDS, '<span class="k">$1</span>');
 
-    // Scene
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    scene = new THREE.Scene();
-    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.background = new THREE.Color(0x050508);
-    // REMOVED FOG TO SHOW MODEL CLEARLY 
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let paused = false;
+    demo.addEventListener("mouseenter", () => (paused = true));
+    demo.addEventListener("mouseleave", () => (paused = false));
+    const waitWhilePaused = async () => {
+        while (paused) await sleep(200);
+    };
+    const setStep = (n) => steps.forEach((s, i) => s.classList.toggle("on", i <= n));
 
+    const renderRows = (ex) => {
+        rowsEl.innerHTML =
+            "<tr>" + ex.head.map((h) => `<th>${h}</th>`).join("") + "</tr>" +
+            ex.rows.map((r, i) => `<tr style="animation-delay:${(i + 1) * 110}ms">` + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("");
+    };
 
-    // Camera
-    camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(2, 4, 16); // BROUGHT CAMERA MUCH CLOSER
+    const showStatic = (ex) => {
+        qEl.textContent = ex.q;
+        sqlEl.innerHTML = ex.sql.map((l) => `<span class="ln" style="opacity:1;transform:none">${highlight(l)}</span>`).join("");
+        checkEl.textContent = "✓ validated against schema";
+        renderRows(ex);
+        setStep(3);
+    };
 
-    // Lights
-    const purpleLight = new THREE.PointLight(0xa855f7, 4, 40);
-    purpleLight.position.set(-15, 10, 10);
-    scene.add(purpleLight);
+    if (reduceMotion) {
+        showStatic(examples[0]);
+        return;
+    }
 
-    const cyanLight = new THREE.PointLight(0x22d3ee, 4, 40);
-    cyanLight.position.set(15, 10, -10);
-    scene.add(cyanLight);
+    const run = async () => {
+        for (let i = 0; ; i = (i + 1) % examples.length) {
+            const ex = examples[i];
+            qEl.textContent = "";
+            sqlEl.innerHTML = "";
+            checkEl.textContent = "";
+            rowsEl.innerHTML = "";
+            setStep(-1);
 
-    loadModel();
-    createParticles();
-
-    window.addEventListener('resize', onResize);
-    document.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX - window.innerWidth / 2) / 50; // INCREASED SENSITIVITY
-        mouseY = (e.clientY - window.innerHeight / 2) / 50; // INCREASED SENSITIVITY
-    });
-
-    // Initialize Matrix Effects
-    document.querySelectorAll('[data-matrix]').forEach(el => {
-        matrixElements.push({
-            el: el,
-            originalText: el.innerText,
-            isAnimating: false
-        });
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const item = matrixElements.find(m => m.el === entry.target);
-                if (item && !item.isAnimating) shuffleText(item);
+            for (const ch of ex.q) {
+                qEl.textContent += ch;
+                await sleep(28 + Math.random() * 30);
             }
-        });
-    }, { threshold: 0.1 });
-
-    matrixElements.forEach(item => observer.observe(item.el));
-
-    renderer.setAnimationLoop(animate);
-}
-
-function shuffleText(item) {
-    item.isAnimating = true;
-    item.el.classList.add('shuffling'); // ADD CLASS
-    let iteration = 0;
-    const interval = setInterval(() => {
-        item.el.innerText = item.originalText.split('')
-            .map((char, index) => {
-                if (index < iteration) return item.originalText[index];
-                return chars[Math.floor(Math.random() * chars.length)];
-            })
-            .join('');
-
-        if (iteration >= item.originalText.length) {
-            clearInterval(interval);
-            item.isAnimating = false;
-            item.el.classList.remove('shuffling'); // REMOVE CLASS
+            await sleep(350);
+            setStep(0);
+            await sleep(500);
+            setStep(1);
+            for (const line of ex.sql) {
+                const span = document.createElement("span");
+                span.className = "ln";
+                span.innerHTML = highlight(line);
+                sqlEl.appendChild(span);
+                await sleep(140);
+            }
+            await sleep(400);
+            setStep(2);
+            checkEl.textContent = "✓ validated against schema";
+            await sleep(600);
+            setStep(3);
+            renderRows(ex);
+            await sleep(4200);
+            await waitWhilePaused();
         }
-        iteration += 1 / 3;
-    }, 30);
-}
-
-function updateHUD(scrollProgress) {
-    // Update Time
-    const now = new Date();
-    const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
-        now.getMinutes().toString().padStart(2, '0') + ':' +
-        now.getSeconds().toString().padStart(2, '0');
-    const timeEl = document.getElementById('hud-time');
-    if (timeEl) timeEl.textContent = timeStr;
-
-    // Update Scroll
-    const scrollEl = document.getElementById('hud-scroll');
-    if (scrollEl) scrollEl.textContent = `${Math.round(scrollProgress * 100)}%`;
-}
-
-function loadModel() {
-    const loadingManager = new THREE.LoadingManager();
-
-    loadingManager.onProgress = (url, itemsLoaded, itemsTotal) => {
-        const progress = (itemsLoaded / itemsTotal) * 100;
-        const bar = document.getElementById('loader-bar');
-        const percent = document.getElementById('loader-percent');
-        if (bar) bar.style.width = `${progress}%`;
-        if (percent) percent.textContent = `${Math.round(progress)}%`;
-        addTerminalLine(`FETCHING_ASSET: ${url.split('/').pop()}... [OK]`, 'success');
     };
 
-    loadingManager.onLoad = () => {
-        addTerminalLine('ALL_ASSETS_LOADED_SUCCESSFULLY', 'success');
-        addTerminalLine('INITIALIZING_3D_SCENE...', 'info');
-        addTerminalLine('READY_TO_DEPLOY', 'success');
-        addTerminalLine('DAEMON_START...', 'success');
-
-        setTimeout(() => {
-            const preloader = document.getElementById('preloader');
-            if (preloader) preloader.classList.add('fade-out');
-        }, 1200);
-    };
-
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('./assets/libs/draco/'); // LOCAL DECODER
-    const loader = new GLTFLoader(loadingManager);
-    loader.setDRACOLoader(dracoLoader);
-
-    loader.load(CONFIG.modelUrl, function (gltf) {
-        model = gltf.scene;
-        model.scale.set(CONFIG.modelScale, CONFIG.modelScale, CONFIG.modelScale);
-        model.position.set(4, -4, 0); // CENTERED BETTER FOR SIZE
-        scene.add(model);
-        mixer = new THREE.AnimationMixer(model);
-        if (gltf.animations.length > 0) mixer.clipAction(gltf.animations[0]).play();
-    });
-}
-
-function createParticles() {
-    const geometry = new THREE.BufferGeometry();
-
-    // TYPED ARRAYS FOR "GOD SPEED" MEMORY ACCESS
-    const positions = new Float32Array(CONFIG.particleCount * 3);
-    const colors = new Float32Array(CONFIG.particleCount * 3);
-
-    for (let i = 0; i < CONFIG.particleCount; i++) {
-        const i3 = i * 3;
-        const radius = Math.random() * CONFIG.spread;
-        const theta = Math.random() * Math.PI * 2;
-        const phi = (Math.random() - 0.5) * 0.4;
-
-        positions[i3] = radius * Math.cos(theta);
-        positions[i3 + 1] = phi * CONFIG.spread + (Math.random() - 0.5) * 15;
-        positions[i3 + 2] = radius * Math.sin(theta);
-
-        const color = new THREE.Color(CONFIG.colors[Math.floor(Math.random() * CONFIG.colors.length)]);
-        colors[i3] = color.r;
-        colors[i3 + 1] = color.g;
-        colors[i3 + 2] = color.b;
-    }
-
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 64; canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gradient.addColorStop(0, 'rgba(255,255,255,1)');
-    gradient.addColorStop(0.2, 'rgba(255,255,255,0.7)');
-    gradient.addColorStop(0.5, 'rgba(255,255,255,0.2)');
-    gradient.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 64, 64);
-    const texture = new THREE.CanvasTexture(canvas);
-
-    const material = new THREE.PointsMaterial({
-        size: 0.12,
-        map: texture,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.7,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-    });
-
-    particles = new THREE.Points(geometry, material);
-    scene.add(particles);
-}
-
-function onResize() {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-}
-
-function animate() {
-    const delta = clock.getDelta();
-    if (mixer) mixer.update(delta);
-
-    const scrollY = window.scrollY;
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollProgress = scrollHeight > 0 ? scrollY / scrollHeight : 0;
-
-    // MATH OPTIMIZATION: One-time calculation
-    targetX += (mouseX - targetX) * 0.1;
-    targetY += (mouseY - targetY) * 0.1;
-
-    const camX = targetX * 1.2;
-    const camY = (5 - (targetY * 1.2)) - (scrollProgress * 20);
-
-    camera.position.set(camX, camY, 16);
-    camera.lookAt(0, - (scrollProgress * 8), 0);
-
-    if (particles) {
-        particles.rotation.y += 0.001;
-        particles.rotation.x += 0.0002;
-        particles.position.y = scrollProgress * 5;
-    }
-
-    if (model) {
-        const isMobile = window.innerWidth <= 768;
-        model.rotation.set(
-            targetY * 0.1,
-            model.rotation.y + 0.005,
-            -targetX * 0.1
-        );
-
-        if (isMobile) {
-            model.position.x = 0; // CENTER ON MOBILE
-            model.position.y = -2 - (scrollProgress * 6);
-            model.scale.set(0.008, 0.008, 0.008); // UNIFORM SCALE - NO SQUASHING
-        } else {
-            model.position.x = 4;
-            model.position.y = -3 - (scrollProgress * 10);
-            model.scale.set(CONFIG.modelScale, CONFIG.modelScale, CONFIG.modelScale);
+    // Start only when the demo is visible
+    const startObs = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+            startObs.disconnect();
+            run();
         }
-    }
-
-    updateHUD(scrollProgress);
-    renderer.render(scene, camera);
-}
-
-document.addEventListener('DOMContentLoaded', init);
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
     });
-});
+    startObs.observe(demo);
+})();
