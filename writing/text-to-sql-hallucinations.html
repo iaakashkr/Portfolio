@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What cut our text-to-SQL hallucinations by 40% · Akash Kumar</title>
+    <meta name="description"
+        content="Lessons from a year of building a text-to-SQL assistant over 700M+ records: log failures, give the model real schema context, and validate SQL before it runs.">
+    <meta property="og:title" content="What cut our text-to-SQL hallucinations by 40%">
+    <meta property="og:description"
+        content="Lessons from a year of building a text-to-SQL assistant over 700M+ records.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://portfolio-bsh.pages.dev/writing/text-to-sql-hallucinations.html">
+    <meta property="og:image" content="https://portfolio-bsh.pages.dev/assets/akash.jpg">
+    <link rel="canonical" href="https://portfolio-bsh.pages.dev/writing/text-to-sql-hallucinations.html">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2322201c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e28b5f' text-anchor='middle'>ak</text></svg>">
+    <link rel="preload" href="../assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <main class="article">
+        <p class="back"><a href="../">← Akash Kumar</a></p>
+
+        <header>
+            <h1>What cut our text-to-SQL hallucinations by 40%</h1>
+            <p class="meta">December 2026 · 4 min read</p>
+        </header>
+
+        <p>
+            For about a year I worked on Savant, an assistant at Citigroup that lets analysts ask questions in plain
+            English and get answers from a very large set of tables, more than 700 million records. Under the hood it
+            turned each question into SQL, ran it, and returned the result, using GPT-4, Gemini and Mistral.
+        </p>
+        <p>
+            The first demo looked great. Then real analysts started using it, and the model started making things up.
+            By the time it was in daily use, we had cut those hallucinations by about 40% and analysts were writing
+            roughly 70% less SQL by hand. None of the fixes were clever. Most of them were about giving the model
+            better information and refusing to trust its output.
+        </p>
+        <p class="note">
+            I can't share anything about the bank's data or schema, so the examples below are made up. The patterns
+            are real.
+        </p>
+
+        <h2>Four ways it went wrong</h2>
+        <p>Almost every bad answer fell into one of four buckets.</p>
+        <ol>
+            <li>
+                <b>Invented names.</b> The SQL referred to a column or table that does not exist, usually a plausible
+                one. Ask about "customer region" and the model writes <code>customer.region</code> when the real
+                column has a different name in a different table.
+            </li>
+            <li>
+                <b>Wrong joins.</b> It joined the right tables on the wrong key, or joined through a table that
+                multiplied rows. The query ran and returned numbers that looked reasonable, which is worse than an
+                error.
+            </li>
+            <li>
+                <b>Wrong filters.</b> The wrong date range, a status value that is spelled differently in the data, or
+                "last month" interpreted as the last 30 days instead of the previous calendar month.
+            </li>
+            <li>
+                <b>Right SQL, wrong question.</b> Valid SQL that answered something slightly different from what the
+                analyst meant. This is the hardest one, because nothing fails.
+            </li>
+        </ol>
+
+        <h2>1. Log every failure</h2>
+        <p>
+            The most useful thing we built was not part of the model at all. We logged every question, the SQL that
+            came back, and what happened. Reading those logs told us exactly what to fix next. Without them we would
+            have been guessing, or tuning prompts against the handful of examples we happened to remember.
+        </p>
+
+        <h2>2. Give the model real schema context</h2>
+        <p>
+            A list of table and column names is not enough. Business users don't speak in column names. They say
+            "active customers" or "disbursed this quarter", and those phrases map to specific columns, values and
+            filters that only someone who knows the data would get right.
+        </p>
+        <p>So the prompt carried more than the schema:</p>
+        <ul>
+            <li>a short description of each relevant table and column in business words</li>
+            <li>the correct way to join tables that are often used together</li>
+            <li>the real values for important status and category fields</li>
+            <li>a few example questions with SQL that we knew was correct</li>
+        </ul>
+        <p>
+            This did more for accuracy than switching models. A better model with a vague schema still guesses. A
+            decent model with a clear schema mostly doesn't.
+        </p>
+
+        <h2>3. Never run SQL you haven't checked</h2>
+        <p>Every generated query went through a few checks before it touched the database:</p>
+        <ul>
+            <li><b>Read-only.</b> Only <code>SELECT</code> was allowed. Anything that could change data was rejected.</li>
+            <li><b>Names exist.</b> Every table and column in the query was checked against the real schema. This
+                caught most invented names before they reached the user.</li>
+            <li><b>Dry run.</b> The query was planned first with <code>EXPLAIN</code>, which catches syntax and
+                type problems cheaply.</li>
+            <li><b>Retry with the error.</b> If a check failed, the error went back to the model with the question,
+                and it got another attempt to fix its own SQL.</li>
+        </ul>
+        <p>
+            These checks fix invented names and broken SQL. They do nothing for the fourth bucket, SQL that runs but
+            answers the wrong question. For that, the failure log and good example questions were the only real
+            defence.
+        </p>
+
+        <h2>What I'd tell someone starting one</h2>
+        <ul>
+            <li><b>Start with the log.</b> Before improving anything, make sure you can see every failure.</li>
+            <li><b>Spend time on schema context.</b> Clear descriptions and examples beat a bigger model.</li>
+            <li><b>Expect vague questions.</b> Users ask in business language. Map it to your data explicitly
+                instead of hoping the model figures it out.</li>
+            <li><b>Trust is earned slowly.</b> Analysts started relying on Savant only after they had seen it be
+                right many times. It took about a year from the first prototype to daily use.</li>
+        </ul>
+        <p>
+            None of this is specific to banks. Any team that wants people to "just ask the data" will hit the same four
+            problems, and the same boring fixes work.
+        </p>
+
+        <footer>
+            <p>
+                If you're building something like this and want help, <a href="mailto:akashdhanbad16@gmail.com">email me</a>.
+                More about me on the <a href="../">home page</a>.
+            </p>
+        </footer>
+    </main>
+</body>
+
+</html>
