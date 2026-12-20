@@ -2,7 +2,9 @@
 
 Personal site for freelance clients and employers: production case studies, open-source projects, services and contact.
 
-**Live:** https://165ccfa5.portfolio-bsh.pages.dev/
+**Live:** https://portfolio-bsh.pages.dev/ (Cloudflare Pages, deploys automatically on every push to `main`)
+
+Lighthouse (mobile, simulated slow 4G): performance 87–93, accessibility 100, best practices 100, SEO 100. Desktop performance 100. Total page weight about 94 KB.
 
 ## Approach
 
